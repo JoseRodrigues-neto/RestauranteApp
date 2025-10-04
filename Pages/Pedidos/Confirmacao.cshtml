@@ -1,0 +1,54 @@
+﻿@page "{id:int}"
+@model RestauranteApp.Pages.Pedidos.ConfirmacaoModel
+@{
+    ViewData["Title"] = "Pedido Confirmado";
+}
+
+<div class="text-center">
+    <h1 class="text-success">Pedido Confirmado com Sucesso! ✅</h1>
+    <p class="lead">Obrigado por escolher o Restaurante Sabor Divino.</p>
+</div>
+
+<hr />
+
+@if (Model.PedidoConfirmado != null)
+{
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Resumo do Pedido Nº @Model.PedidoConfirmado.PedidoId</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Data:</strong> @Model.PedidoConfirmado.DataHora.ToString("dd/MM/yyyy HH:mm")</p>
+
+                    <ul class="list-group list-group-flush">
+                        @foreach (var item in Model.PedidoConfirmado.PedidoItens)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>@item.ItemCardapio.Nome</strong>
+                                    <small class="d-block text-muted">@item.Quantidade x @item.PrecoNoMomento.ToString("C")</small>
+                                </div>
+                                <span class="badge bg-primary rounded-pill">@((item.Quantidade * item.PrecoNoMomento).ToString("C"))</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+                <div class="card-footer text-end">
+                    <h4>Total: @Model.PedidoConfirmado.ValorTotal.ToString("C")</h4>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a asp-page="/Index" class="btn btn-secondary">Voltar para a Página Inicial</a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger" role="alert">
+        Não foi possível encontrar os detalhes do seu pedido.
+    </div>
+}

@@ -1,0 +1,64 @@
+﻿@page
+@model RestauranteApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Bem-vindo";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Restaurante Sabor Divino</h1>
+    <p>Conheça nossas especialidades e faça seu pedido!</p>
+</div>
+
+<hr />
+
+<h2 class="text-center mb-4">Sugestões do Chefe para Hoje!</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Almoço <span class="badge bg-warning text-dark">20% OFF</span></h4>
+            </div>
+            <div class="card-body">
+                @if (Model.SugestaoAlmoco != null)
+                {
+                    <h5 class="card-title">@Model.SugestaoAlmoco.ItemCardapio.Nome</h5>
+                    <p class="card-text">@Model.SugestaoAlmoco.ItemCardapio.Descricao</p>
+                    <p>
+                        <span class="text-muted">De: <s>@Model.SugestaoAlmoco.ItemCardapio.PrecoBase.ToString("C")</s></span><br />
+                        <strong class="text-danger h4">Por: @((Model.SugestaoAlmoco.ItemCardapio.PrecoBase * 0.80m).ToString("C"))</strong>
+                    </p>
+                    <a asp-page="/Pedidos/FazerPedido" asp-route-itemId="@Model.SugestaoAlmoco.ItemCardapio.Id" class="btn btn-primary">Pedir Agora</a>
+                }
+                else
+                {
+                    <p class="text-muted">A sugestão de almoço para hoje ainda não foi definida.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Jantar <span class="badge bg-warning text-dark">20% OFF</span></h4>
+            </div>
+            <div class="card-body">
+                @if (Model.SugestaoJantar != null)
+                {
+                    <h5 class="card-title">@Model.SugestaoJantar.ItemCardapio.Nome</h5>
+                    <p class="card-text">@Model.SugestaoJantar.ItemCardapio.Descricao</p>
+                    <p>
+                        <span class="text-muted">De: <s>@Model.SugestaoJantar.ItemCardapio.PrecoBase.ToString("C")</s></span><br />
+                        <strong class="text-danger h4">Por: @((Model.SugestaoJantar.ItemCardapio.PrecoBase * 0.80m).ToString("C"))</strong>
+                    </p>
+                    <a asp-page="/Pedidos/FazerPedido" asp-route-itemId="@Model.SugestaoJantar.ItemCardapio.Id" class="btn btn-primary">Pedir Agora</a>
+                }
+                else
+                {
+                    <p class="text-muted">A sugestão de jantar para hoje ainda não foi definida.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

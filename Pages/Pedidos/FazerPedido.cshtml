@@ -1,0 +1,80 @@
+﻿@page
+@model RestauranteApp.Pages.Pedidos.FazerPedidoModel
+@{
+    ViewData["Title"] = "Fazer Pedido";
+}
+
+<h1>Faça seu Pedido - Cardápio de @Model.PeriodoAtual</h1>
+<hr />
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-8">
+            <h4>Itens do Cardápio</h4>
+
+            @if (Model.ItensDoCardapio != null && Model.ItensDoCardapio.Any())
+            {
+                @foreach (var item in Model.ItensDoCardapio)
+                {
+                    bool isSugestao = Model.SugestaoDoDia?.ItemCardapioId == item.Id;
+                    <div class="card mb-3 @(isSugestao ? "border-warning shadow" : "")">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-8">
+                                    <h5 class="card-title">@item.Nome</h5>
+                                    <p class="card-text"><small>@item.Descricao</small></p>
+
+                                    @if (isSugestao)
+                                    {
+                                        <p>
+                                            <span class="text-muted">De: <s>@item.PrecoBase.ToString("C")</s></span>
+                                            <strong class="text-danger h5"> Por: @((item.PrecoBase * 0.80m).ToString("C"))</strong>
+                                            <span class="badge bg-warning text-dark">Sugestão do Chefe!</span>
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <p class="h5">@item.PrecoBase.ToString("C")</p>
+                                    }
+                                </div>
+                                <div class="col-4 d-flex align-items-center justify-content-end">
+                                    <label class="me-2" for="qnt-@item.Id">Qnt:</label>
+                                    <input type="number" name="Input.Quantidades[@item.Id]" value="@(Model.Input.Quantidades.ContainsKey(item.Id) ? Model.Input.Quantidades[item.Id] : 0)" min="0" max="10" class="form-control" style="max-width: 80px;" id="qnt-@item.Id" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-warning" role="alert">
+                    Não há itens disponíveis no cardápio para este período. Por favor, tente mais tarde.
+                </div>
+            }
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 position-sticky" style="top: 20px;">
+                <h4>Forma de Atendimento</h4>
+                <div class="form-check">
+                    <input asp-for="Input.TipoAtendimento" class="form-check-input" type="radio" value="Presencial" id="tipoPresencial" checked>
+                    <label class="form-check-label" for="tipoPresencial">Presencial (Retirar no balcão)</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Input.TipoAtendimento" class="form-check-input" type="radio" value="DeliveryProprio" id="tipoDeliveryProprio">
+                    <label class="form-check-label" for="tipoDeliveryProprio">Delivery Próprio</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Input.TipoAtendimento" class="form-check-input" type="radio" value="DeliveryApp" id="tipoDeliveryApp">
+                    <label class="form-check-label" for="tipoDeliveryApp">Delivery por App (iFood, etc)</label>
+                </div>
+                <span asp-validation-for="Input.TipoAtendimento" class="text-danger"></span>
+
+                <hr />
+                <button type="submit" class="btn btn-primary w-100 btn-lg">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+</form>

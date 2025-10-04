@@ -1,0 +1,55 @@
+﻿@page
+@model RestauranteApp.Pages.Admin.Relatorios.FaturamentoModel
+@{
+    ViewData["Title"] = "Relatório de Faturamento";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p>Total de faturamento agrupado por tipo de atendimento.</p>
+
+<form method="get" class="border p-3 mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <label asp-for="DataInicio" class="form-label"></label>
+            <input asp-for="DataInicio" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="DataFim" class="form-label"></label>
+            <input asp-for="DataFim" class="form-control" />
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.Resultado != null && Model.Resultado.Any())
+{
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Tipo de Atendimento</th>
+                <th>Total Faturado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Resultado)
+            {
+                <tr>
+                    <td>@item.TipoAtendimento</td>
+                    <td>@item.TotalFaturado.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="fw-bold">
+                <td>Total Geral</td>
+                <td>@Model.Resultado.Sum(r => r.TotalFaturado).ToString("C")</td>
+            </tr>
+        </tfoot>
+    </table>
+}
+else
+{
+    <p class="text-muted">Nenhum pedido encontrado para o período selecionado.</p>
+}
